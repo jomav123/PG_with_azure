@@ -4,7 +4,7 @@ metadata:
   name: photo-gallery
   namespace: gallery
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: photo-gallery
@@ -17,7 +17,7 @@ spec:
         - name: gallery-acr-pull
       containers:
         - name: photo-gallery
-          image: galleryproject.azurecr.io/photo-gallery:dev
+          image: galleryproject.azurecr.io/photo-gallery:v2
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
