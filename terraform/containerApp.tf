@@ -9,13 +9,13 @@ resource "azurerm_container_app" "gallery" {
     target_port      = 5000
     transport        = "auto"
 
-  traffic_weight {
-    latest_revision = true
-     percentage      = 100
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
     }
   }
-  workload_profile_name     = "Consumption"
-  max_inactive_revisions    = 100
+  workload_profile_name  = "Consumption"
+  max_inactive_revisions = 100
 
   template {
     min_replicas = 0
@@ -25,7 +25,7 @@ resource "azurerm_container_app" "gallery" {
       name   = "jocontainer"
       image  = "galleryproject.azurecr.io/pgwsb-app:v1"
       cpu    = 1
-      memory = "2Gi"  
+      memory = "2Gi"
       liveness_probe {
         transport               = "TCP"
         port                    = 5000

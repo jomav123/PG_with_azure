@@ -9,7 +9,7 @@ resource "azurerm_container_app_environment" "gallery" {
     name                  = "Consumption"
     workload_profile_type = "Consumption"
   }
-  
+
   identity {
     type = "SystemAssigned"
   }

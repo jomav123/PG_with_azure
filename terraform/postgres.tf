@@ -13,7 +13,7 @@ resource "azurerm_postgresql_flexible_server" "photogallery" {
   version                = "18"
   sku_name               = "B_Standard_B1ms"
   storage_mb             = 32768
-  zone = "3"
+  zone                   = "3"
 
   public_network_access_enabled = true
 

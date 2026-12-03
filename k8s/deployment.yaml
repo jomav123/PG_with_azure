@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: photo-gallery
+  namespace: gallery
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: photo-gallery
+  template:
+    metadata:
+      labels:
+        app: photo-gallery
+    spec:
+      imagePullSecrets:
+        - name: gallery-acr-pull
+      containers:
+        - name: photo-gallery
+          image: galleryproject.azurecr.io/photo-gallery:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: gallery-db
+                  key: DATABASE_URL
+          volumeMounts:
+            - name: uploads
+              mountPath: /app/instance/uploads
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+      volumes:
+        - name: uploads
+          persistentVolumeClaim:
+            claimName: gallery-uploads
